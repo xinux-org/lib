@@ -2,23 +2,39 @@
   description = "Xinux Library";
 
   inputs = {
-    nixpkgs.url = "github:xinux-org/nixpkgs/nixos-unstable";
+    systems.url = "github:nix-systems/triplet";
+
+    nixpkgs.url = "git+https://git.oss.uzinfocom.uz/xinux/nixpkgs?ref=nixos-unstable&shallow=1";
+
+    flake-utils = {
+      url = "github:numtide/flake-utils";
+      inputs.systems.follows = "systems";
+    };
 
     # NOTE: `nix flake lock --update-input flake-utils-plus` is currently NOT
     # giving us the appropriate revision. We need a fix from a recent PR in
     # FUP, so this revision is being hard coded here for now.
-    flake-utils-plus.url = "github:gytis-ivaskevicius/flake-utils-plus/v1.6.0";
+    flake-utils-plus = {
+      url = "github:gytis-ivaskevicius/flake-utils-plus/v1.6.0";
+      inputs.flake-utils.follows = "flake-utils";
+    };
 
     flake-compat = {
       url = "github:NixOS/flake-compat";
       flake = false;
     };
 
-    flake-parts.url = "github:hercules-ci/flake-parts";
+    flake-parts = {
+      url = "git+https://git.oss.uzinfocom.uz/mirrors/flake-parts?ref=main&shallow=1";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
 
     git-hooks = {
-      url = "github:cachix/git-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "git+https://git.oss.uzinfocom.uz/mirrors/git-hooks.nix?ref=master&shallow=1";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-compat.follows = "flake-compat";
+      };
     };
 
     treefmt-nix = {
@@ -65,14 +81,8 @@
     inputs.flake-parts.lib.mkFlake { inherit inputs; } (
       { ... }:
       {
-        imports = [
-          ./shell.nix
-        ];
-        systems = [
-          "x86_64-linux"
-          "aarch64-linux"
-          "aarch64-darwin"
-        ];
+        imports = [ ./shell.nix ];
+        systems = import inputs.systems;
         flake = {
           # Put your original flake attributes here.
           inherit mkLib mkFlake;
