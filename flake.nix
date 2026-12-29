@@ -2,12 +2,12 @@
   description = "Xinux Library";
 
   inputs = {
-    systems.url = "github:nix-systems/triplet";
+    systems.url = "git+https://git.oss.uzinfocom.uz/mirrors/default?ref=main&shallow=1";
 
     nixpkgs.url = "git+https://git.oss.uzinfocom.uz/xinux/nixpkgs?ref=nixos-unstable&shallow=1";
 
     flake-utils = {
-      url = "github:numtide/flake-utils";
+      url = "git+https://git.oss.uzinfocom.uz/mirrors/flake-utils?ref=main&shallow=1";
       inputs.systems.follows = "systems";
     };
 
@@ -15,12 +15,12 @@
     # giving us the appropriate revision. We need a fix from a recent PR in
     # FUP, so this revision is being hard coded here for now.
     flake-utils-plus = {
-      url = "github:gytis-ivaskevicius/flake-utils-plus/v1.6.0";
+      url = "git+https://git.oss.uzinfocom.uz/mirrors/flake-utils-plus?ref=refs/tags/v1.6.1&shallow=1";
       inputs.flake-utils.follows = "flake-utils";
     };
 
     flake-compat = {
-      url = "github:NixOS/flake-compat";
+      url = "git+https://git.oss.uzinfocom.uz/mirrors/flake-compat?ref=master&shallow=1";
       flake = false;
     };
 
@@ -38,7 +38,7 @@
     };
 
     treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
+      url = "git+https://git.oss.uzinfocom.uz/mirrors/treefmt-nix?ref=main&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
